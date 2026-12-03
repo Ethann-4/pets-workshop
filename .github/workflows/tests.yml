@@ -28,6 +28,12 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Cache npm dependencies
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-${{ hashFiles('app/client/package-lock.json') }}
+
       - name: Install Node dependencies
         working-directory: app/client
         run: npm ci
