@@ -6,8 +6,8 @@ permissions:
   contents: read
 
 jobs:
-  test-e2e:
-    name: test-e2e
+  test:
+    name: test
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
@@ -32,10 +32,10 @@ jobs:
         working-directory: app/client
         run: npm ci
 
-      - name: Install Playwright browsers
-        working-directory: app/client
-        run: npx playwright install --with-deps chromium
+      - name: Run API tests
+        working-directory: app/server
+        run: python -m unittest test_app -v
 
-      - name: Run e2e tests
+      - name: Build frontend
         working-directory: app/client
-        run: npx playwright test
+        run: npm run build
